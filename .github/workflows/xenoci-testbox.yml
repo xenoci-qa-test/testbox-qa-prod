@@ -1,0 +1,22 @@
+name: xenoci testbox
+on:
+  workflow_dispatch:
+    inputs:
+      testbox_id:
+        description: XenoCI testbox id
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  testbox:
+    runs-on: xenoci-macos
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Xeno-CI/begin-testbox@v1
+        with:
+          testbox_id: ${{ inputs.testbox_id }}
+          api_url: https://api.xenobox.dev
+      - uses: Xeno-CI/run-testbox@v1
